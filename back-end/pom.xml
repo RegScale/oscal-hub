@@ -8,7 +8,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.0</version>
+        <version>4.1.4</version>
         <relativePath/>
     </parent>
 
@@ -37,21 +37,21 @@
 
         <!-- Override Spring Boot managed dependency versions for security fixes -->
         <log4j2.version>2.25.4</log4j2.version>
-        <!-- Netty 4.2.16.Final closes the advisory batch flagged by Grype against
+        <!-- Netty 4.2.22.Final closes the advisory batch flagged by Grype against
              4.2.13.Final (QUIC/HTTP3 codec, compression, handler, resolver-dns).
              Remove this override once a Spring Boot patch picks it up. -->
-        <netty.version>4.2.16.Final</netty.version>
+        <netty.version>4.2.22.Final</netty.version>
         <!-- PostgreSQL JDBC 42.7.12 fixes GHSA-j92g-9f8w-j867. -->
         <postgresql.version>42.7.12</postgresql.version>
         <!-- Jackson 2.21.5 fixes GHSA-j3rv-43j4-c7qm (databind); 2.21.4 (the
              Boot 4.0.7 default) only covers GHSA-rmj7-2vxq-3g9f/GHSA-r7wm-3cxj-wff9.
              The 2.x line is present via spring-boot-jackson2. -->
-        <jackson-2-bom.version>2.21.5</jackson-2-bom.version>
+        <jackson-2-bom.version>2.21.10</jackson-2-bom.version>
         <!-- tools.jackson (Jackson 3) latest patch line. -->
-        <jackson-bom.version>3.1.5</jackson-bom.version>
+        <jackson-bom.version>3.1.10</jackson-bom.version>
         <!-- Tomcat 11.0.22+ fixes GHSA-r29c-68gh-xp6x (critical), GHSA-h6fc-48rj-7qqh,
-             GHSA-gx5v-xp9w-j4cg, GHSA-fv25-8xcx-gqjc; 11.0.24 is current. -->
-        <tomcat.version>11.0.24</tomcat.version>
+             GHSA-gx5v-xp9w-j4cg, GHSA-fv25-8xcx-gqjc; 11.0.30 is current. -->
+        <tomcat.version>11.0.30</tomcat.version>
         <!-- Bouncy Castle 1.84+ fixes GHSA-p93r-85wp-75v3 (covert timing channel
              in bcprov-jdk18on 1.83). Pulled transitively by signing/JWT libs. -->
         <bouncycastle.version>1.85</bouncycastle.version>
@@ -139,14 +139,22 @@
               and fixed in 1.22.2. Metaschema's whitespace normalization in
               AbstractMarkupString triggers the bug on every OSCAL XML deserialize.
               The pin must stay at or above 1.22.2 to escape the loop; it is
-              currently 1.23.1. Do not let this fall back to the transitive
+              currently 1.23.2. Do not let this fall back to the transitive
               version until metaschema-databind itself ships >= 1.22.2.
               See: https://github.com/jhy/jsoup/releases/tag/jsoup-1.22.2
             -->
             <dependency>
                 <groupId>org.jsoup</groupId>
                 <artifactId>jsoup</artifactId>
-                <version>1.23.1</version>
+                <version>1.23.2</version>
+            </dependency>
+
+            <!-- Guava 33.7.2+ fixes GHSA-xxph-c9ww-hj94; pulled in transitively
+                 (33.6.0-jre) by the cloud SDKs. -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>33.8.0-jre</version>
             </dependency>
 
             <!--
